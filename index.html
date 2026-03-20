@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eid Mubarak</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  background: linear-gradient(to top, #0f2027, #203a43, #2c5364);
+  font-family: 'Segoe UI', sans-serif;
+  color: white;
+  text-align: center;
+}h1 { margin-top: 12%; font-size: 3em; animation: glow 2s infinite alternate; }
+
+.name { font-family: 'Great Vibes', cursive; font-size: 3.5em; margin-top: 10px; color: #ffd700; animation: float 3s ease-in-out infinite; }
+
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+@keyframes glow { from { text-shadow: 0 0 10px #fff; } to { text-shadow: 0 0 30px #ffd700, 0 0 40px #ffeb3b; } }
+
+.sunflower { position: absolute; top: -50px; font-size: 2rem; animation: fall linear infinite; }
+
+@keyframes fall { to { transform: translateY(110vh); } }
+
+.message { position: absolute; width: 100%; top: 45%; font-size: 1.4em; }
+
+.music-btn { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); padding: 10px 20px; background: #ffd700; border: none; border-radius: 20px; cursor: pointer; font-size: 1em; }
+
+.surprise { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0); background: rgba(0,0,0,0.9); padding: 30px; border-radius: 20px; font-size: 1.5em; color: #ffd700; text-align: center; transition: 0.5s; z-index: 10; }
+
+.surprise.show { transform: translate(-50%, -50%) scale(1); } </style>
+
+</head>
+<body onclick="showSurprise()"><h1>Eid Mubarak 🌙</h1>
+<div class="name">Kissa Fatima ✨</div>
+<div class="message">Wishing you a joyful and blessed Eid filled with happiness, love, and sunshine 🌻<br><small>(Tap anywhere for a surprise 💫)</small></div><div id="surpriseBox" class="surprise">
+💖 Eid Mubarak 💖<br><br>
+Eid Mubarak Syeda Kissa Fatima 🌙✨<br><br>
+I wish we spend many more Eids together, Insh'Allah 🤍<br>
+Stay with me always…<br><br>
+I want to say so many things, but this website only allowed me this much 😭💫
+</div><button class="music-btn" onclick="playMusic(event)">Play Eid Music 🎶</button>
+
+<audio id="eidMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=ramadan-ambience-110553.mp3" type="audio/mpeg">
+</audio><script>
+function createSunflower() {
+  const flower = document.createElement('div');
+  flower.classList.add('sunflower');
+  flower.innerHTML = '🌻';
+  flower.style.left = Math.random() * window.innerWidth + 'px';
+  flower.style.animationDuration = (Math.random() * 3 + 2) + 's';
+  document.body.appendChild(flower);
+
+  setTimeout(() => {
+    flower.remove();
+  }, 5000);
+}
+
+setInterval(createSunflower, 200);
+
+function playMusic(event) {
+  event.stopPropagation();
+  document.getElementById('eidMusic').play();
+}
+
+function showSurprise() {
+  document.getElementById('surpriseBox').classList.add('show');
+}
+</script></body>
+</html>
